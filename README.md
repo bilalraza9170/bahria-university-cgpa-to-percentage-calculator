@@ -1,9 +1,5 @@
 # Bahria University CGPA to Percentage Calculator (2026)
 
-[![Live Demo](https://shields.io)](https://<YOUR-GITHUB-USERNAME>.github.io/bahria-university-cgpa-to-percentage-calculator/)
-[![Zero Dependencies](https://shields.io)](#architecture--engineering-practices)
-[![Client-Side Only](https://shields.io)](#security--privacy-highlights)
-
 A free, fast, privacy-first **Bahria University (BUIC, BUKC, BULC) CGPA to Percentage Equivalence Calculator** and **Target CGPA Finder** with an interactive y = mx + c piecewise linear graph.
 
 ---
