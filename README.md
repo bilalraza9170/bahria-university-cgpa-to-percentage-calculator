@@ -1,15 +1,15 @@
 # Bahria University CGPA to Percentage Calculator (2026)
 
 [![Live Demo](https://shields.io)](https://<YOUR-GITHUB-USERNAME>.github.io/bahria-university-cgpa-to-percentage-calculator/)
-[![License: MIT](https://shields.io)](LICENSE)
 [![Zero Dependencies](https://shields.io)](#architecture--engineering-practices)
+[![Client-Side Only](https://shields.io)](#security--privacy-highlights)
 
 A free, fast, privacy-first **Bahria University (BUIC, BUKC, BULC) CGPA to Percentage Equivalence Calculator** and **Target CGPA Finder** with an interactive y = mx + c piecewise linear graph.
 
 ---
 
 ## Live Tool
-**[Use the Bahria University CGPA to Percentage Calculator Here](https://<YOUR-GITHUB-USERNAME>.github.io/bahria-university-cgpa-to-percentage-calculator/)**
+**[Use the Bahria University CGPA to Percentage Calculator Here](https://bilalraza9170.github.io/bahria-university-cgpa-to-percentage-calculator/)**
 
 ---
 
@@ -18,7 +18,7 @@ Unlike universities that apply a flat `CGPA × 25` multiplier, Bahria University
 
 For example, in the First Division band (`3.00 – 3.66` CGPA), equivalence follows the exact straight-line equation:
 
-\[\text{Percentage} = (22.2 \times \text{CGPA}) + 5.29\]
+$$\text{Percentage} = (22.2 \times \text{CGPA}) + 5.29$$
 
 * **3.20 CGPA** → **76.33%**
 * **3.37 CGPA** (3.3653) → **80.00%**
