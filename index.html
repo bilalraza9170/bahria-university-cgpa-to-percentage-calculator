@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Security: Strict Content Security Policy (Prevents XSS & unauthorized scripts) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Bahria University CGPA to Percentage Calculator (2026) | Official Equivalence Scale</title>
+  <meta name="description" content="Free Bahria University (BUIC, BUKC, BULC) CGPA to Percentage Calculator & Target CGPA Finder. Uses Bahria's piecewise linear equivalence equation (y = 22.2x + 5.29) with an interactive graph." />
+  <meta name="keywords" content="Bahria University CGPA to percentage calculator, Bahria University equivalence calculator, Bahria CGPA converter, BUIC CGPA to percentage, y=22.2x+5.29" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Sharing Tags (WhatsApp, LinkedIn, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bahria University CGPA to Percentage Calculator" />
+  <meta property="og:description" content="Convert your Bahria University CGPA to percentage or find the exact CGPA needed for 80%+ using the piecewise linear scale." />
+
+  <!-- Structured Data (Helps Google rank this as a free student utility tool) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bahria University CGPA to Percentage Calculator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "PKR"
+    },
+    "description": "Free piecewise linear CGPA to percentage equivalence calculator and target CGPA finder for Bahria University students."
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Bahria University CGPA to Percentage Calculator</h1>
+      <p class="subtitle">Free piecewise equivalence converter &amp; target CGPA finder (0.00 – 4.00)</p>
+    </header>
+
+    <nav class="tabs" aria-label="Calculator Mode">
+      <button type="button" class="tab-btn active" id="tab-cgpa">CGPA → Percentage</button>
+      <button type="button" class="tab-btn" id="tab-target">Target % → CGPA</button>
+    </nav>
+
+    <!-- Mode 1: CGPA to Percentage -->
+    <section id="mode-cgpa" aria-label="Convert CGPA to Percentage">
+      <div class="input-group">
+        <label for="cgpa-input">Enter Your CGPA (0.00 – 4.00)</label>
+        <input type="number" id="cgpa-input" step="0.01" min="0" max="4" placeholder="e.g., 3.20" />
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="result-label">Estimated Equivalence Percentage</div>
+        <div class="result-value" id="pct-output">76.33%</div>
+        <div class="bracket-badge" id="cgpa-bracket-badge">First Division (y = 22.2x + 5.29)</div>
+        <div class="formula-note" id="pct-formula-note">Formula: y = (22.20 × 3.20) + 5.29</div>
+      </div>
+    </section>
+
+    <!-- Mode 2: Percentage to Target CGPA -->
+    <section id="mode-target" class="hidden" aria-label="Find Required CGPA">
+      <div class="input-group">
+        <label for="pct-input">Enter Target Percentage (0.00 – 94.00)</label>
+        <input type="number" id="pct-input" step="0.01" min="0" max="94" placeholder="e.g., 80.00" />
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="result-label">Required Minimum CGPA</div>
+        <div class="result-value" id="cgpa-output">-.--</div>
+        <div class="bracket-badge hidden" id="pct-bracket-badge"></div>
+        <div class="formula-note" id="exact-cgpa-note">Enter a target percentage to find required CGPA</div>
+      </div>
+    </section>
+
+    <!-- Interactive y = mx + c Graph -->
+    <section class="graph-section" aria-label="Piecewise Linear Equation Graph">
+      <div class="graph-header">
+        <span class="graph-title">CGPA vs. Percentage Curve (y = mx + c)</span>
+        <span class="graph-legend">● Red dot = Your score</span>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="equivalence-graph"></canvas>
+      </div>
+    </section>
+
+    <!-- Full Bracket Reference Table -->
+    <section class="table-wrapper" aria-label="Equivalence Bracket Reference Table">
+      <table class="bracket-table">
+        <thead>
+          <tr>
+            <th>CGPA Range</th>
+            <th>Percentage Span</th>
+            <th>Equation (y = mx + c)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3.67 – 4.00</td>
+            <td>86.76% – 94.00%</td>
+            <td>21.93x + 6.29</td>
+          </tr>
+          <tr>
+            <td><strong>3.00 – 3.66</strong></td>
+            <td><strong>71.89% – 86.76%</strong></td>
+            <td><strong>22.20x + 5.29</strong></td>
+          </tr>
+          <tr>
+            <td>2.00 – 2.99</td>
+            <td>60.00% – 71.89%</td>
+            <td>11.89x + 36.22</td>
+          </tr>
+          <tr>
+            <td>1.00 – 1.99</td>
+            <td>50.00% – 60.00%</td>
+            <td>10.00x + 40.00</td>
+          </tr>
+          <tr>
+            <td>0.00 – 0.99</td>
+            <td>0.00% – 50.00%</td>
+            <td>50.00x + 0.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <strong>Community Note:</strong> 100% free &amp; open-source tool calibrated with verified Bahria University equivalence anchors (3.20 = 76.33%, 3.37 = 80.00%, 3.45 = 81.88%). All calculations run locally in your browser—no data is collected or stored. Always verify with your official transcript for formal FPSC/PPSC applications.
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
